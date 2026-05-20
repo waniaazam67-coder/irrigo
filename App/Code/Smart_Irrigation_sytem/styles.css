@@ -1,0 +1,644 @@
+/* Design tokens from Figma */
+:root {
+  --frame-width: 375px;
+  --frame-height: 812px;
+  --radius-frame: 40px;
+  --radius-input: 24px;
+  --radius-btn: 32px;
+  --radius-social: 28px;
+
+  --color-bg-gradient-top: rgba(255, 255, 255, 1);
+  --color-card-bg: #ffffff;
+  --color-input-bg: #F9FAFB;
+  --color-input-border: #E5E7EB;
+  --color-text: #232B43; /* From fill_M5EXCF in globals */
+  --color-text-muted: #A1A8B0;
+  --color-link-muted: #717784; /* Don’t have an account? Sign Up */
+  --color-white: #FFFFFF;
+  --color-primary: #437D29; /* Button */
+  --color-divider: #E5E7EB;
+  /* tuned greens */
+  --color-hero-green-start: #3D7F2B;
+  --color-hero-green-end: #2E7C26;
+  --color-cta-green: #79C64A;
+  --color-accent-green-light: #B7E46A;
+  /* Exact lime from Figma for highlight pills */
+  --color-figma-lime: #B8E24B;
+
+  --shadow-card: 0px 4px 4px rgba(0,0,0,0.25);
+}
+
+/* Home page specific frame overrides */
+.home-page {
+  --frame-width: 491px;
+  --frame-height: 1003px;
+  --radius-frame: 30px;
+}
+
+/* Weather Forecast page specific frame overrides */
+.weather-page {
+  --frame-width: 491px;
+  --frame-height: 1003px;
+  --radius-frame: 30px;
+}
+
+.signup-page {
+  --frame-width: 491px;
+  --frame-height: 1000px;
+  --radius-frame: 30px;
+}
+
+.plants-page {
+  --frame-width: 491px;
+  --frame-height: 1000px;
+  --radius-frame: 30px;
+}
+
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  color: var(--color-text);
+  background: linear-gradient(180deg, var(--color-bg-gradient-top) 68%, #f5f7fb 100%);
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.phone-frame {
+  position: relative;
+  margin: 0 auto;
+
+  width: min(100%, var(--frame-width));
+  height: var(--frame-height);
+  background: var(--color-card-bg);
+  border-radius: var(--radius-frame);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Top bar */
+.status-bar {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 44px; /* iOS top bar */
+}
+.status-bar .time { position: absolute; left: 24px; top: 14px; font-weight: 600; }
+.status-bar .status-icons { position: absolute; right: 14px; top: 14px; opacity: 0.9; }
+
+.top-nav { position: relative; height: 40px; margin-top: 8px; }
+.back-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  position: absolute; left: 24px; top: 8px;
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+}
+
+/* Weather Forecast screen styles */
+.wf-appbar { padding: 0 16px; }
+.wf-title { margin: 8px 0 12px; font-size: 28px; font-weight: 800; color: var(--color-text); }
+.weather-content { padding: 0 12px 120px; }
+
+.wf-hero {
+  width: 430px; margin: 4px auto 12px; border-radius: 20px; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #87D8FF 0%, #77CBFA 65%, #66BFF4 100%);
+  min-height: 170px; display: grid; grid-template-columns: 1fr 110px; align-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+.wf-hero-text { padding: 14px 16px; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.2; }
+.wf-hero-art { display: flex; align-items: center; justify-content: center; padding-right: 6px; }
+.wf-hero-art img { width: 84px; height: auto; opacity: 0.95; }
+
+.wf-section-title { font-size: 30px; font-weight: 800; color: var(--color-text); margin: 10px 16px; }
+
+.rainfall-card {
+  width: 430px; margin: 0 auto 14px; background: #fff; border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 24px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  min-height: 230px; /* increase card vertical size */
+  /* optional: padding: 16px; */
+}
+.rf-header { font-weight: 800; margin-bottom: 8px; color: var(--color-text); font-size: 16px; }
+.rf-subheads { display: grid; grid-template-columns: 1fr 1fr; color: var(--color-text); font-weight: 700; font-size: 13px; margin-bottom: 10px; }
+.rf-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.chip { background: #EFF6E9; border-radius: 20px; padding: 8px 8px; text-align: center; box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+.chip.active { background: #DAF1CC; }
+.chip-top { font-size: 11px; font-weight: 800; color: #232B43; margin-bottom: 6px; }
+.chip-icon { margin: 0 auto 6px; width: 24px; height: 18px; }
+.chip-bottom { display: flex; justify-content: center; gap: 6px; align-items: baseline; }
+.chip .temp { font-size: 13px; font-weight: 800; color: #232B43; }
+.chip .pct { font-size: 11px; font-weight: 700; color: #3A8C2B; }
+
+.bars-card {
+  width: 430px; margin: 0 auto 18px; background: #fff; border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 24px; padding: 10px 14px 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.bars-header { display: flex; justify-content: space-between; align-items: center; }
+.bars-header span { font-weight: 800; color: var(--color-text); }
+.bars-filter { border: 0; background: transparent; font-weight: 700; color: #1F325C; display: inline-flex; align-items: center; gap: 6px; }
+.bars-divider { height: 1px; background: #D9DDE3; margin: 8px 0 12px; opacity: 0.9; }
+.bars-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; align-items: end; min-height: 180px; padding: 4px 6px; }
+.bar-col { display: flex; align-items: flex-end; justify-content: center; position: relative; height: 180px; }
+.bar-track { position: relative; width: 16px; height: 100%; }
+.bar-top { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 16px; border-radius: 12px; background: #B8E24B; }
+.bar-bottom { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 16px; border-radius: 12px; background: #0F2D1E; box-shadow: 0 0 0 6px rgba(0,0,0,0.03), 0 8px 18px rgba(0,0,0,0.25); }
+.bar-bottom::after { content: ''; position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); width: 26px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.75), rgba(255,255,255,0.0)); filter: blur(4px); opacity: 0.6; }
+.bar-label { display: none; }
+/* Labels under each bar using data-label */
+.bar-col::after {
+  content: attr(data-label);
+  position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%);
+  font-size: 10px; line-height: 1; color: #777E89; white-space: nowrap;
+}
+
+/* Responsive tweaks */
+@media (max-width: 520px) {
+  .wf-title { font-size: 24px; }
+  .wf-hero { width: calc(100% - 24px); grid-template-columns: 1fr 96px; }
+  .rainfall-card, .bars-card { width: calc(100% - 24px); }
+  .bars-grid { gap: 18px; min-height: 160px; }
+}
+
+/* Form section */
+.form-section {
+  position: relative;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-wrap {
+  position: relative;
+  width: 327px; /* layout_X96412 and layout_AWR0Z5 width */
+  height: 56px; /* input height */
+  margin: 0 auto 24px;
+}
+.input-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-input-bg);
+  border: 1.2px solid var(--color-input-border);
+  border-radius: var(--radius-input);
+}
+.input-wrap:focus-within .input-bg {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(67,125,41,0.12);
+}
+.input {
+  position: absolute;
+  left: 72px; /* leaves room for icon chip */
+  right: 56px; /* leaves room for eye btn */
+  top: 50%;
+  transform: translateY(-50%);
+  height: 24px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px; /* Inter 16 */
+  line-height: 24px;
+  color: var(--color-text);
+}
+.input::placeholder { color: #9AA1AA; }
+
+.icon-chip { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.icon-outline { border-radius: 12px; }
+.icon-filled { border-radius: 20px; }
+
+.eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; padding: 0; }
+.eye-icon { display: inline-flex; width: 32px; height: 32px; }
+.eye-btn:hover .eye-icon svg circle { stroke: var(--color-primary); }
+
+.forgot {
+  display: block;
+  width: 327px;
+  margin: -4px auto 8px; /* closer to password field for readability */
+  text-align: right;
+  font-size: 14px; /* Inter 14 */
+  font-weight: 500; /* style_L5YXTR weight */
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.btn-primary {
+  display: block;
+  width: 220px; height: 56px;
+  margin: 12px auto 20px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--color-cta-green);
+  color: var(--color-white);
+  font-size: 18px; /* Inter 18 */
+  font-weight: 700; /* Inter 700 */
+  box-shadow: 0 12px 22px rgba(121,198,74,0.35);
+}
+.btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(67,125,41,0.25); }
+
+.login-options {
+  width: 327px;
+  margin: 0 auto;
+}
+.or-divider { width: 327px; margin: 20px auto 20px; display: flex; align-items: center; gap: 12px; }
+.or-divider .line { flex: 1; height: 1px; background: var(--color-divider); }
+.or-divider .label { color: #9AA1AA; font-weight: 600; }
+
+.btn-social {
+  position: relative;
+  width: 327px; height: 56px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-social);
+  background: var(--color-white);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.btn-social:hover { box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
+.btn-social:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(35,43,67,0.12); }
+.btn-social:active { transform: translateY(1px); box-shadow: none; }
+.social-icon { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+.social-text { color: var(--color-text); font-size: 18px; font-weight: 600; }
+
+/* Right-end icon inside input (e.g., valid email check) */
+.end-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-prompt {
+  width: 100%;
+  text-align: center;
+  margin: 8px 0 8px;
+  font-family: "SF Pro Display", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-link-muted);
+}
+.signup-prompt .link { color: var(--color-primary); text-decoration: none; font-weight: 600; }
+
+/* Helper text for Forgot Password screen */
+.helper {
+  width: 327px;
+  margin: 0 auto 8px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Checkbox row for Sign Up terms */
+.checkbox-row {
+  position: relative;
+  width: 327px;
+  margin: -4px auto 16px;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+.checkbox-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  opacity: 0; /* visually hidden, keeps it focusable */
+}
+.checkbox-box {
+  position: absolute;
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 1.2px solid var(--color-input-border);
+  background: var(--color-white);
+}
+.checkbox-input:focus-visible + .checkbox-box {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(67,125,41,0.18);
+}
+.checkbox-input:checked + .checkbox-box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.checkbox-input:checked + .checkbox-box::after {
+  content: '';
+  position: absolute;
+  left: 6px; top: 3px;
+  width: 7px; height: 12px;
+  border: 2px solid var(--color-white);
+  border-top: 0; border-left: 0;
+  transform: rotate(45deg);
+}
+.checkbox-label { color: var(--color-text); font-size: 14px; }
+.terms-link { color: var(--color-primary); text-decoration: none; font-weight: 600; }
+
+.home-indicator {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 21px; /* layout_72MU29 y with frame ref */
+  height: 36px;
+  display: flex; align-items: center; justify-content: center;
+}
+.home-indicator .indicator {
+  width: 134px; height: 5px; border-radius: 3px; background: #232B43; opacity: 0.2;
+}
+
+/* Responsive behavior */
+@media (min-width: 480px) {
+  body { display: grid; place-items: center; }
+  /* Ensure full frame height is visible for Home preview */
+  .phone-frame { height: var(--frame-height); }
+}
+
+@media (min-width: 768px) {
+  .phone-frame { transform: scale(1.1); transform-origin: top center; }
+  /* Prevent scaling on the Home page to keep all cards visible */
+  .home-page .phone-frame { transform: none; }
+}
+
+@media (min-width: 1024px) {
+  .phone-frame { transform: scale(1.25); }
+  .home-page .phone-frame { transform: none; }
+}
+
+/* ======================== */
+/* Home screen components   */
+/* ======================== */
+.appbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px; /* tighter left/right for profile trim */
+  height: 48px; /* accommodate 40px avatar */
+  margin-top: 0;
+}
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffd4a3, #8fb3ff 60%, #6aa357 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15) inset, 0 2px 8px rgba(0,0,0,0.08);
+}
+.greeting { font-size: 16px; font-weight: 700; color: var(--color-text); }
+.bell { margin-left: auto; border: 0; background: transparent; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+
+.home-content { padding: 4px 16px 8px; }
+
+.weather-card {
+  width: 440px; height: 160px; margin: 2px auto 6px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--color-hero-green-start) 0%, var(--color-hero-green-end) 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(67,125,41,0.28);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 12px;
+  box-sizing: border-box;
+}
+.weather-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.85);
+  pointer-events: none;
+}
+.weather-card .city { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.2px; }
+.weather-card .conditions { margin: 2px 0 0; font-size: 15px; font-weight: 600; letter-spacing: -0.2px; opacity: 0.98; }
+.weather-right { opacity: 0.95; }
+/* Figma sun image sizing */
+.weather-right .weather-sun { width: 100px; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.10)); }
+
+.status-pill {
+  width: 328px; height: 22px; margin: 6px auto 6px; text-align: center;
+  background: #7E8189; color: #FFFFFF;
+  border-radius: 20px; padding: 0 10px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 12px; letter-spacing: 0.1px; box-shadow: 0 3px 6px rgba(0,0,0,0.07);
+}
+
+.metrics-grid { width: 430px; margin: 0 auto 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.metric-card {
+  position: relative; background: #fff; border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 14px; padding: 8px; height: 84px;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.06),
+    0 8px 18px rgba(0,0,0,0.08);
+}
+.metric-title { font-size: 13px; color: #232B43; font-weight: 700; text-align: center; }
+.metric-value { margin-top: 3px; font-size: 17px; font-weight: 800; color: var(--color-text); }
+.metric-icon-badge {
+  position: absolute; right: 6px; bottom: 6px;
+  width: 28px; height: 28px; border-radius: 14px;
+  background: #F3F5F8; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.8), 0 3px 7px rgba(0,0,0,0.06);
+}
+/* Per-metric badge color accents */
+.metric-card.temp .metric-icon-badge { background: #FDE68A; }
+.metric-card.moisture .metric-icon-badge { background: #67D6E8; }
+.metric-card.humidity .metric-icon-badge { background: #C9F7C5; }
+
+.actions-row { width: 430px; margin: 4px auto 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.action-card {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border: 1px solid var(--color-input-border);
+  border-radius: 18px; padding: 9px; text-decoration: none; color: var(--color-text);
+  height: 98px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+.action-left h3 { margin: 0; font-size: 15px; line-height: 1.2; }
+.action-art { opacity: 0.9; }
+/* Figma action arts sizing */
+.action-art img { width: 52px; height: 52px; object-fit: contain; display: block; }
+.action-card:hover { box-shadow: 0 6px 12px rgba(0,0,0,0.08); }
+
+.calendar-card {
+  width: 430px; margin: 4px auto 8px; background: #fff; border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 24px; padding: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.cal-header { font-weight: 800; margin-bottom: 6px; color: var(--color-text); font-size: 16px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 26px 30px; align-items: center; text-align: center; }
+.cal-grid .wk { color: #232B43; font-weight: 700; }
+.cal-grid .dy { color: #232B43; font-weight: 600; }
+.weekday-highlight { grid-column: 4; grid-row: 1 / span 2; align-self: stretch; justify-self: center; width: 48px; border-radius: 24px; background: var(--color-accent-green-light); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 12px rgba(0,0,0,0.10); }
+.weekday-highlight .w { font-weight: 900; font-size: 14px; color: #0B0B0B; }
+.weekday-highlight .d { font-weight: 900; font-size: 16px; color: #0B0B0B; }
+
+.schedule-card {
+  width: 430px; margin: 6px auto 8px; background: #fff; border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 24px; padding: 12px 0 12px 14px; /* remove right/bottom padding so art can sit exactly at right/bottom corner */
+  /* Closer to Figma: layered soft outer drop shadow */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.14);
+  display: block; position: relative; overflow: hidden; min-height: 180px;
+}
+.schedule-text { font-size: 15px; color: var(--color-text); padding-right: 120px; margin-bottom: 52px; /* reserve space for center-bottom pill */ }
+.schedule-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.schedule-row .label { font-weight: 800; font-size: 15px; letter-spacing: 0.2px; }
+.schedule-row .value { font-weight: 600; font-size: 15px; }
+/* Schedule card trimmed: art and CTA removed */
+
+/* Plant art styling per design */
+.schedule-art { position: absolute; right: 2px; bottom: 2px; z-index: 1; pointer-events: none; }
+/* Plant layout based on provided design dimensions; anchored to right-bottom */
+.plant-art {
+  width: 190px; height: 182px;
+  background-image: url('assets/images/plant.svg');
+  background-size: contain; background-repeat: no-repeat; background-position: right bottom;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.10)); opacity: 1;
+}
+
+/* Water now pill/bar */
+.water-now-bar {
+  position: absolute; left: 30%; bottom: 16px; transform: translateX(-50%);
+  width: 180px; height: 36px; border-radius: 18px;
+  background: var(--color-figma-lime);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  display: inline-flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.water-now-bar span { font-weight: 800; color: #0B0B0B; letter-spacing: 0.2px; text-transform: lowercase; }
+
+/* Bottom-screen CTA placement */
+.btn-bottom-cta {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
+  z-index: 10;
+}
+
+/* Image icons in bottom nav (for future Figma SVGs) */
+.nav-btn img { width: 22px; height: 22px; display: block; }
+
+.bottom-nav {
+  position: absolute; left: 10px; right: 10px; bottom: 40px;
+  height: 64px; background: linear-gradient(180deg, #FFFFFF 0%, #F1F3F5 100%);
+  border-radius: 28px; border: 1px solid #E6E8EC;
+  display: grid; grid-template-columns: repeat(4, 1fr); place-items: center;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.14), 0 2px 0 rgba(255,255,255,0.8) inset;
+}
+.nav-btn { width: 48px; height: 48px; border-radius: 24px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.nav-btn.active { position: relative; }
+.nav-btn.active::after { content: ''; position: absolute; bottom: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); }
+
+.fab {
+  position: absolute; right: 32px; bottom: 110px;
+  width: 60px; height: 60px; border-radius: 30px; border: 0;
+  background: radial-gradient(120% 120% at 30% 30%, #2C8F3D 0%, #2E7C2F 60%, #2B6F2B 100%);
+  box-shadow: 0 18px 36px rgba(44,143,61,0.45), 0 0 0 6px rgba(102,232,174,0.25);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.fab:active { transform: translateY(1px); }
+.chip { background: #EFF6E9; border-radius: 22px; padding: 8px 8px; text-align: center; box-shadow: 0 6px 12px rgba(0,0,0,0.07); }
+.rf-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.chip-top { font-size: 11px; font-weight: 800; color: #232B43; margin-bottom: 5px; }
+.chip-icon { margin: 0 auto 5px; width: 24px; height: 18px; }
+.chip-bottom { display: flex; justify-content: center; gap: 5px; align-items: baseline; }
+.chip .temp { font-size: 13px; font-weight: 800; color: #232B43; }
+.chip .pct { font-size: 11px; font-weight: 700; color: #3A8C2B; }
+
+/* Rainfall card chips container (applies to the group of chips) */
+.rainfall-card .chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* adjust count to your design */
+    gap: 8px;
+    align-items: stretch;
+}
+
+/* Individual chip sizing to fit the card */
+.rainfall-card .chip {
+    min-height: 120px;            /* increase to fit the rainfall card visually */
+    padding: 8px;                 /* internal spacing */
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* top label, icon area, bottom text */
+    border-radius: 10px;
+    margin-bottom: 6px;
+    margin-top: 6px;
+}
+
+/* Label inside each chip */
+.rainfall-card .chip-top {
+    font-size: 11px;
+    font-weight: 800;
+    color: #232B43;
+    margin-bottom: 6px;
+}
+
+/* Bottom text row inside each chip */
+.rainfall-card .chip-bottom {
+    font-size: 13px;
+    font-weight: 800;
+    color: #3A8C2B;
+    margin-top: 6px;
+}
+
+/* Rainfall card chip icon sizing */
+.rainfall-card .chip-icon {
+  width: 42px;   /* increase icon width */
+  height: 34px;  /* increase icon height */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make the inline SVG fill the container */
+.rainfall-card .chip-icon svg {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plants-screen { display: contents; }
+.search-row { position: absolute; left: 26px; top: 102px; width: auto; display: grid; grid-template-columns: auto auto; align-items: center; gap: 6px; }
+.search-bar { position: relative; width: 366px; height: 47px; border-radius: 24px; border: 1px solid #E8F3F1; box-shadow: 0 4px 4px rgba(0,0,0,0.25); display: flex; align-items: center; padding: 0 12px 0 36px; color: #858B83; font-size: 12px; line-height: 1.21; }
+.search-bar .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 20px; display: inline-flex; align-items: center; justify-content: center; opacity: 0.8; }
+.scan-btn { width: 58px; height: 47px; border-radius: 10px; border: 1px solid #E4E4E4; box-shadow: 0 4px 4px rgba(0,0,0,0.25); display: grid; place-items: center; font-size: 10px; line-height: 1.235; background: #81B43311; color: #333; }
+
+.filter-chips { position: static; }
+.chip { width: 138px; height: 59px; border-radius: 30px; display: grid; place-items: center; font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: -0.023em; box-shadow: 0 4px 4px rgba(0,0,0,0.25); border-width: 1px; border-style: solid; }
+.chip--active { background: #81B433; border: 1px solid #88EA5C; color: #fff; }
+.chip--inactive { background: #fff; border: 1px solid #EFEDED; color: rgba(0,0,0,0.61); }
+.chip-indoor { position: absolute; left: 31px; top: 170px; opacity: 1; transform: rotate(0deg); }
+.chip-sunny { position: absolute; left: 181px; top: 170px; opacity: 1; transform: rotate(0deg); }
+.chip-both { position: absolute; left: 331px; top: 170px; opacity: 1; transform: rotate(0deg); }
+
+.plant-grid { position: absolute; left: 22px; top: 246px; width: 447px; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 12px; row-gap: 24px; }
+.plant-item { display: flex; flex-direction: column; gap: 8px; }
+.plant-card { background: #fff; border-radius: 18px; box-shadow: 0 4px 4px rgba(0,0,0,0.25); border: 1px solid #ECECEC; overflow: hidden; }
+.plant-card .thumb { position: relative; overflow: hidden; height: 180px; border-bottom: 1px solid #E5E5E5; background-color: #f5f6f8; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.plant-caption { padding: 0 2px; text-align: center; font-weight: 600; font-size: 14px; line-height: 1.2; color: #4c4c4c; }
+
+.weather-sun-icon { position: absolute; left: 315px; top: 34px; width: 41px; height: 41px; opacity: 1; transform: rotate(0deg); background: url('assets/images/sun.svg') center/contain no-repeat; z-index: 5; }
+.weather-status-text { position: absolute; left: 362px; top: 44px; width: 102px; height: 19px; opacity: 1; font-size: 14px; line-height: 19px; font-weight: 600; color: #232B43; text-transform: none; z-index: 5; }
+
+.screen4 { position: relative; padding: 0 20px 20px; }
+.hero-wrap { position: relative; width: 100%; height: 280px; margin-top: 8px; border-radius: 24px; background: linear-gradient(180deg, #F4F7F9 0%, #E9F2E5 100%); overflow: hidden; }
+.hero-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 90%; height: 90%; background-repeat: no-repeat; background-position: center; background-size: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.18)); }
+.detail-card { position: relative; margin-top: -20px; background: #FFFFFF; border-radius: 30px; box-shadow: 0px 4px 4px rgba(0,0,0,0.25); padding: 24px 22px 110px; }
+.detail-title { font-weight: 700; font-size: 28px; line-height: 1.15; color: #000; margin: 0 0 8px 0; }
+.detail-desc { font-weight: 400; font-size: 14px; line-height: 1.35; color: rgba(103,100,100,0.81); margin: 0 0 16px 0; }
+.care-list { margin-top: 8px; }
+.care-item { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 12px 0; align-items: start; }
+.care-icon { width: 26px; height: 26px; display: block; object-fit: contain; }
+.care-heading { font-weight: 700; font-size: 15px; line-height: 1.22; color: #000; margin: 0 0 6px 0; }
+.care-text { font-weight: 400; font-size: 14px; line-height: 1.28; color: rgba(103,100,100,0.81); margin: 0; }
+.bottom-nav { z-index: 20; }
+.bottom-nav .nav-btn svg path, .bottom-nav .nav-btn svg rect { transition: stroke 0.2s ease; }

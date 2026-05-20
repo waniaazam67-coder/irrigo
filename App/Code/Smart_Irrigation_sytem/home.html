@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Irrigation App – Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body class="home-page">
+    <div class="page-bg"></div>
+    <main class="phone-frame">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <svg width="54" height="12" viewBox="0 0 54 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="2" width="10" height="8" rx="2" stroke="#232B43" stroke-width="1.2" />
+            <rect x="52" y="4" width="1" height="4" fill="#232B43" />
+            <path d="M26 9c1.9-1.9 5.1-1.9 7 0M28 7c1-1 3-1 4 0" stroke="#232B43" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="18" y="2" width="6" height="8" rx="1.5" fill="#232B43" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- App bar -->
+      <header class="appbar">
+        <div class="avatar" aria-hidden="true"></div>
+        <span class="greeting">Hello!</span>
+        <button class="bell" aria-label="Notifications">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3a5 5 0 0 0-5 5v2.6c0 .6-.2 1.1-.6 1.6L5 14h14l-1.4-1.8c-.4-.5-.6-1-.6-1.6V8a5 5 0 0 0-5-5Z" stroke="#232B43" stroke-width="1.6"/>
+            <path d="M9.5 16.5c.7 1.4 2.3 2.3 4 2.3" stroke="#232B43" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="home-content">
+        <!-- Weather Card -->
+        <div class="weather-card">
+          <div class="weather-left">
+            <h2 class="city">Islamabad</h2>
+            <p class="conditions">33°C, <span>Clear</span></p>
+          </div>
+          <div class="weather-right" aria-hidden="true">
+            <!-- Sun icon from Figma -->
+            <img src="assets/images/sun.svg" alt="Sun icon" class="weather-sun" />
+          </div>
+        </div>
+
+        <!-- Plant / Soil status pill -->
+        <div class="status-pill">Happy Plant 🌱 = Soil Ok</div>
+
+        <!-- Metrics grid -->
+        <div class="metrics-grid" role="group" aria-label="Metrics">
+          <div class="metric-card temp">
+            <span class="metric-title">Temperature</span>
+            <div class="metric-value">45 C</div>
+            <div class="metric-icon-badge" aria-hidden="true">
+              <img src="assets/images/temp.svg" alt="Temperature icon" width="24" height="24" />
+            </div>
+          </div>
+          <div class="metric-card moisture">
+            <span class="metric-title">Moisture</span>
+            <div class="metric-value">80%</div>
+            <div class="metric-icon-badge" aria-hidden="true">
+              <img src="assets/images/moisture.svg" alt="Moisture icon" width="24" height="24" />
+            </div>
+          </div>
+          <div class="metric-card humidity">
+            <span class="metric-title">Humidity</span>
+            <div class="metric-value">73%</div>
+            <div class="metric-icon-badge" aria-hidden="true">
+              <img src="assets/images/humidity.svg" alt="Humidity icon" width="24" height="24" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions row -->
+        <div class="actions-row">
+          <a href="#" class="action-card" aria-label="Manual Watering">
+            <div class="action-left">
+              <h3>Manual<br/>Watering</h3>
+            </div>
+            <div class="action-art" aria-hidden="true">
+              <img src="assets/images/manual-watering.svg" alt="Manual watering art" />
+            </div>
+          </a>
+          <a href="weather.html" class="action-card" aria-label="Water Prediction">
+            <div class="action-left">
+              <h3>Water<br/>Prediction</h3>
+            </div>
+            <div class="action-art" aria-hidden="true">
+              <img src="assets/images/water-prediction.svg" alt="Water prediction art" />
+            </div>
+          </a>
+        </div>
+
+        <!-- Calendar card -->
+        <div class="calendar-card">
+          <div class="cal-header">JULY 2025</div>
+          <div class="cal-grid" role="grid" aria-label="Calendar week">
+            <!-- week row -->
+            <span class="wk">S</span><span class="wk">M</span><span class="wk">T</span><span class="wk">W</span><span class="wk">T</span><span class="wk">F</span><span class="wk">S</span>
+            <!-- unified vertical pill over W + 14 -->
+            <div class="weekday-highlight" aria-hidden="true"><span class="w">W</span><span class="d">14</span></div>
+            <!-- days row -->
+            <span class="dy">11</span><span class="dy">12</span><span class="dy">13</span><span class="dy">14</span><span class="dy">15</span><span class="dy">16</span><span class="dy">17</span>
+          </div>
+        </div>
+
+        
+
+        <!-- Schedule / Plant card -->
+        <div class="schedule-card">
+          <div class="schedule-text">
+            <div class="schedule-row">
+              <span class="label">Last Watered:</span>
+              <span class="value">Today 8:30 AM</span>
+            </div>
+            <div class="schedule-row">
+              <span class="label">Next Prediction:</span>
+              <span class="value">Today 9:30 PM</span>
+            </div>
+          </div>
+          <!-- Plant art per design -->
+          <div class="schedule-art" aria-hidden="true">
+            <div class="plant-art" role="img" aria-label="Plant"></div>
+          </div>
+          <!-- Water now pill/bar per design -->
+          <div class="water-now-bar" role="img" aria-label="Water now"><span>Water now</span></div>
+        </div>
+
+      </section>
+
+      <!-- Bottom navigation and FAB -->
+      <nav class="bottom-nav" aria-label="Primary">
+        <a href="#" class="nav-btn active" aria-label="Home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 10l8-6 8 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z" stroke="#232B43" stroke-width="1.6"/>
+          </svg>
+        </a>
+        <a href="plants.html" class="nav-btn" aria-label="Discover Plants">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 14c4-6 8-6 12 0" stroke="#437D29" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="10" r="3" stroke="#437D29" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="#" class="nav-btn" aria-label="Chat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 5h16v10H8l-4 4V5Z" stroke="#232B43" stroke-width="1.6"/>
+          </svg>
+        </a>
+        <a href="#" class="nav-btn" aria-label="Dashboard">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+            <rect x="13" y="13" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+          </svg>
+        </a>
+      </nav>
+      <button class="fab" aria-label="Add">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#3A8C2B" />
+          <path d="M12 7v10M7 12h10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+    </main>
+  </body>
+</html>

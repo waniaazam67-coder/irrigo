@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Irrigation App – Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-bg"></div>
+    <main class="phone-frame">
+      <!-- Status Bar (iOS style) -->
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <svg width="54" height="12" viewBox="0 0 54 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="2" width="10" height="8" rx="2" stroke="#232B43" stroke-width="1.2" />
+            <rect x="52" y="4" width="1" height="4" fill="#232B43" />
+            <path d="M26 9c1.9-1.9 5.1-1.9 7 0M28 7c1-1 3-1 4 0" stroke="#232B43" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="18" y="2" width="6" height="8" rx="1.5" fill="#232B43" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Top Nav -->
+      <header class="top-nav" role="banner">
+        <a class="back-btn" href="index.html" aria-label="Back to Login">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="#232B43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <h1 class="title">Sign Up</h1>
+      </header>
+
+      <!-- Content -->
+      <section class="form-section">
+        <!-- Name Field -->
+        <div class="input-wrap">
+          <div class="input-bg"></div>
+          <span class="icon-chip icon-outline" aria-hidden="true">
+            <!-- Person inside rounded square outline (green) -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="18" height="18" rx="9" stroke="#437D29" stroke-width="1.6" fill="none" />
+              <circle cx="12" cy="10" r="2.4" stroke="#437D29" stroke-width="1.6" fill="none" />
+              <path d="M6.5 17c1.7-2.3 4.1-2.6 5.5-2.6 1.4 0 4 .3 5.5 2.6" stroke="#437D29" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input type="text" name="name" placeholder="Enter name" class="input" aria-label="Full name" />
+        </div>
+
+        <!-- Email Field (valid state with checkmark) -->
+        <div class="input-wrap">
+          <div class="input-bg"></div>
+          <span class="icon-chip icon-outline" aria-hidden="true">
+            <!-- Envelope inside rounded square outline (green) -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="18" height="18" rx="9" stroke="#437D29" stroke-width="1.6" fill="none" />
+              <path d="M6 9h12v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9Z" stroke="#437D29" stroke-width="1.6" fill="none" />
+              <path d="M18 9l-6 4l-6-4" stroke="#437D29" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <input type="email" name="email" placeholder="Enter Email" class="input" aria-label="Email"  />
+          <!-- Right-end success icon -->
+          <span class="end-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" fill="#437D29" />
+              <path d="M8 12.5l2.3 2.3L16 9.8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- Password Field -->
+        <div class="input-wrap">
+          <div class="input-bg"></div>
+          <span class="icon-chip icon-outline" aria-hidden="true">
+            <!-- Lock inside rounded square outline (green) -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="18" height="18" rx="9" stroke="#437D29" stroke-width="1.6" fill="none" />
+              <rect x="8" y="11" width="8" height="6" rx="2" stroke="#437D29" stroke-width="1.6" fill="none" />
+              <path d="M9.5 11V9.5a2.5 2.5 0 0 1 5 0V11" stroke="#437D29" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input type="password" name="password" placeholder="Enter your password" class="input" aria-label="Password"  />
+          <button class="eye-btn" type="button" aria-label="Toggle password visibility">
+            <span class="eye-icon" aria-hidden="true">
+              <!-- Eye slash inside a subtle circular stroke -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#E5E7EB" stroke-width="1.5" fill="#FFFFFF" />
+                <path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6Z" stroke="#A1A8B0" stroke-width="1.5" fill="none" />
+                <path d="M3 3l18 18" stroke="#A1A8B0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Terms agreement -->
+        <div class="checkbox-row">
+          <input id="agree" type="checkbox" class="checkbox-input" aria-label="Agree to Terms of Service and Privacy Policy" />
+          <span class="checkbox-box" aria-hidden="true"></span>
+          <label for="agree" class="checkbox-label">
+            I agree to the medico <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit CTA Button -->
+        <button class="btn-primary" type="button">Sign Up</button>
+
+        <!-- Footer text to match screenshot -->
+        <p class="signup-prompt">Don’t have an account? <a href="#" class="link">Sign Up</a></p>
+      </section>
+
+      <!-- Home Indicator -->
+      <div class="home-indicator">
+        <span class="indicator"></span>
+      </div>
+    </main>
+
+    <script>
+      // Toggle password visibility for Sign Up
+      const eyeBtn = document.querySelector('.eye-btn');
+      const pwdInput = document.querySelector('input[type="password"]');
+      eyeBtn?.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+      });
+    </script>
+  </body>
+</html>

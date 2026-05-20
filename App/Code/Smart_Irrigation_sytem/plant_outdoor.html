@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plants – Irrigation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Akshar:wght@400&family=Inria+Sans:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Page-specific overrides to closely match the Figma frame (node 144:763) */
+      :root {
+        --figma-gray-stroke: #E8F3F1; /* search bar stroke */
+        --figma-chip-green: #81B433; /* active chip fill */
+        --figma-chip-green-stroke: #88EA5C; /* active chip stroke */
+        --figma-chip-stroke: #EFEDED; /* inactive chip stroke */
+        --figma-banner-bg: rgba(107, 222, 53, 0.28); /* promo banner */
+        --figma-banner-text: #474646;
+      }
+
+      /* Use the same layout system as Home: phone-frame + home-content and 327px card/grid widths */
+      .plants-screen { display: contents; }
+
+      /* Search row */
+      .search-row {
+        position: absolute;
+        left: 26px; top: 102px; /* exact Figma placement */
+        width: auto;
+        display: grid; grid-template-columns: auto auto; align-items: center; gap: 6px;
+      }
+      .search-bar {
+        position: relative;
+        width: 366px; height: 47px; /* exact Figma size */
+        border-radius: 24px;
+        border: 1px solid #E8F3F1; /* per figma stroke_21RJGF */
+        box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        padding: 0 12px 0 36px;
+        color: #858B83; /* placeholder */
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 1.21;
+      }
+      .search-bar .icon {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        width: 18px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+        opacity: 0.8;
+      }
+      .scan-btn {
+        width: 58px; height: 47px;
+        border-radius: 10px;
+        border: 1px solid #E4E4E4;
+        box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+        display: grid; place-items: center;
+        color: #333;
+        font-family: Akshar, Inter, system-ui;
+        font-weight: 400;
+        font-size: 10px;
+        line-height: 1.235;
+        background: #81B43311; /* subtle tint */
+      }
+
+      /* Promo banner - exact Figma layout */
+      .promo-banner {
+        position: absolute;
+        left: 22px; top: 192px; /* coordinates per spec */
+        width: 447px; height: 158px; /* exact size */
+        padding: 14px;
+        border-radius: 20px;
+        background: rgba(107, 222, 53, 0.28);
+        color: #474646;
+        box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+        opacity: 1;
+      }
+      .promo-banner h2 {
+        margin: 0;
+        font-family: "Inria Sans", Inter, system-ui;
+        font-weight: 700;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: -0.0116em;
+      }
+
+      /* Filter chips: switch to exact positioned layout per spec */
+      .filter-chips { position: static; }
+      .chip {
+        width: 138px; height: 59px;
+        border-radius: 30px;
+        display: grid; place-items: center;
+        font-family: Inter, system-ui;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.2;
+        letter-spacing: -0.023em;
+        box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+        border-width: 1px; border-style: solid;
+      }
+      .chip--active {
+        background: #81B433;
+        border: 1px solid #88EA5C;
+        color: #fff;
+      }
+      .chip--inactive {
+        background: #fff;
+        border: 1px solid #EFEDED;
+        color: rgba(0,0,0,0.61);
+      }
+      /* Absolute positions relative to phone-frame */
+      .chip-indoor { position: absolute; left: 31px; top: 375px; opacity: 1; transform: rotate(0deg); }
+      /* Tighter horizontal spacing: 12px gap between chips */
+      .chip-sunny { position: absolute; left: 181px; top: 375px; opacity: 1; transform: rotate(0deg); }
+      .chip-both { position: absolute; left: 331px; top: 375px; opacity: 1; transform: rotate(0deg); }
+
+      /* Plant grid – exact placement and two items per row */
+      .plant-grid {
+        position: absolute;
+        left: 22px; top: 455px; /* per spec */
+        width: 447px; /* align with promo width for consistent card grid */
+        display: grid; grid-template-columns: repeat(2, 1fr);
+        column-gap: 12px; /* tighter horizontal spacing */
+        row-gap: 36px;     /* increased vertical spacing so names have clear room */
+      }
+      /* keep exactly two per row at this stage, no 3-col breakpoint */
+      .plant-item { display: flex; flex-direction: column; gap: 8px; }
+      .plant-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+        border: 1px solid #ECECEC;
+        overflow: hidden;
+      }
+      .plant-card .thumb {
+        position: relative;
+        overflow: hidden;
+        height: 180px; /* visible crop area; image itself remains 304x304 */
+        border-bottom: 1px solid #E5E5E5;
+        background-color: #f5f6f8;
+        /* Show the full image inside the box — no cropping */
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      /* First plant uses provided image */
+      .thumb--house-plant {
+        /* Use only the PNG (remove SVG fallback so it doesn't show as background) */
+        background-image: url('/assets/images/hydrangea.png');
+        background-position: center; /* ensure the image is clearly visible in the card */
+      }
+      /* Additional plants (override to center the image) */
+      .thumb--spider-plant {
+        /* Use only the PNG */
+        background-image: url('/assets/images/lavender.png');
+        background-position: center;
+      }
+      .thumb--zz-plant {
+        /* Use only the PNG */
+        background-image: url('/assets/images/Hostas.png');
+        background-position: center;
+      }
+      .thumb--bird-of-paradise {
+        /* Use only the PNG present in assets (singular filename) */
+        background-image: url('/assets/images/marigold.png');
+        background-position: center;
+      }
+      .plant-caption {
+        padding: 0 2px;
+        text-align: center; /* center the name under each plant */
+        font-family: Inter, system-ui;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1.2;
+        color: #4c4c4c;
+      }
+      /* Top-right weather indicator per request */
+      .weather-sun-icon {
+        position: absolute;
+        left: 315px; /* 362px text start - 41px icon width - ~6px gap */
+        top: 34px;   /* vertically centered vs 19px text at top:44px */
+        width: 41px;
+        height: 41px;
+        opacity: 1;
+        transform: rotate(0deg);
+        background: url('assets/images/sun.svg') center/contain no-repeat;
+        z-index: 5;
+      }
+      .weather-status-text {
+        position: absolute;
+        left: 362px;
+        top: 44px;
+        width: 102px;
+        height: 19px;
+        opacity: 1;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        font-size: 14px;
+        line-height: 19px; /* exact height as requested */
+        font-weight: 600;
+        color: #232B43;
+        text-transform: none;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body class="home-page">
+    <div class="page-bg"></div>
+    <main class="phone-frame">
+      <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <svg width="54" height="12" viewBox="0 0 54 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="2" width="10" height="8" rx="2" stroke="#232B43" stroke-width="1.2" />
+            <rect x="52" y="4" width="1" height="4" fill="#232B43" />
+            <path d="M26 9c1.9-1.9 5.1-1.9 7 0M28 7c1-1 3-1 4 0" stroke="#232B43" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="18" y="2" width="6" height="8" rx="1.5" fill="#232B43" />
+          </svg>
+        </div>
+      </div>
+
+      <section class="home-content plants-screen">
+        <section class="search-row">
+          <div class="search-bar" role="search" aria-label="Search plants">
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="7" stroke="#000" stroke-width="1.6"/>
+                <path d="M20 20l-3.5-3.5" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Search plants, recommendations ...
+          </div>
+          <button class="scan-btn" type="button">Scan</button>
+        </section>
+
+        <section class="filter-chips" aria-label="Plant filters">
+          <div class="chip chip--inactive chip-indoor">Indoor</div>
+          <div class="chip chip--active chip-sunny">Outdoor</div>
+          <div class="chip chip--inactive chip-both">Both</div>
+        </section>
+
+        <section class="plant-grid">
+          <div class="plant-item">
+            <div class="plant-card"><div class="thumb thumb--house-plant"></div></div>
+            <div class="plant-caption">Hydrangea</div>
+          </div>
+          <div class="plant-item">
+            <div class="plant-card"><div class="thumb thumb--spider-plant"></div></div>
+            <div class="plant-caption">Lavender</div>
+          </div>
+          <div class="plant-item">
+            <div class="plant-card"><div class="thumb thumb--zz-plant"></div></div>
+            <div class="plant-caption">Hostas</div>
+          </div>
+          <div class="plant-item">
+            <div class="plant-card"><div class="thumb thumb--bird-of-paradise"></div></div>
+            <div class="plant-caption">Marigold</div>
+          </div>
+        </section>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Primary">
+        <a href="home.html" class="nav-btn" aria-label="Home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 10l8-6 8 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z" stroke="#232B43" stroke-width="1.6"/>
+          </svg>
+        </a>
+        <a href="plants.html" class="nav-btn" aria-label="Discover Plants">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 14c4-6 8-6 12 0" stroke="#232B43" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="10" r="3" stroke="#232B43" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="#" class="nav-btn active" aria-label="Chat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 5h16v10H8l-4 4V5Z" stroke="#437D29" stroke-width="1.6"/>
+          </svg>
+        </a>
+        <a href="#" class="nav-btn" aria-label="Dashboard">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+            <rect x="13" y="13" width="7" height="7" rx="1.5" stroke="#232B43" stroke-width="1.6"/>
+          </svg>
+        </a>
+      </nav>
+      
+    </main>
+  </body>
+</html>
